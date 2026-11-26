@@ -37,6 +37,10 @@ function setup() {
     let canvas = createCanvas(800, 600);
     canvas.parent("canvas-container");
     canvas.mousePressed(() => skin.createWound(mouseX));
+
+    // Reducir la velocidad de simulación
+    frameRate(40);
+
     createSliders();
     resetSimulation();
     document.getElementById("reset-button").addEventListener("click", resetSimulation);
@@ -48,11 +52,15 @@ function draw() {
     // Generar una célula cada 30 frames
     if (frameCount % 30 === 0) {
         for (let i = 0; i < redBloodCellsPerSpawn; i++) {
-            skin.addRedBloodCell(random(100, 150));
+            if (random() < redBloodCellsPerSpawn - i) {
+                skin.addRedBloodCell(random(100, 150));
+            }
         }
 
         for (let i = 0; i < plateletsPerSpawn; i++) {
-            skin.addPlatelet(random(100, 150));
+            if (random() < plateletsPerSpawn - i) {
+                skin.addPlatelet(random(100, 150));
+            }
         }
     }
 

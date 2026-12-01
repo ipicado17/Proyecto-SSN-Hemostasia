@@ -39,7 +39,7 @@ function setup() {
     canvas.mousePressed(() => skin.createWound(mouseX));
 
     // Reducir la velocidad de simulación
-    frameRate(40);
+    frameRate(50);
 
     createSliders();
     resetSimulation();
